@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $L_k$ and $U_3$ be the additive and unit-fraction equations\n$$\n\\sum_{i=1}^{k}x_i=y,\\qquad \\frac{1}{u_1}+\\frac{1}{u_2}+\\frac{1}{u_3}=\\frac{1}{v}.\n$$",
+      "id": "additive-solution",
+      "lean_fragment": "def GaiserZavhorodkoArityThree.HasRed (k n : ℕ) (colour : ℕ → Bool) : Prop :=\n  ∃ (u : List ℕ) (v : ℕ), u.length = k ∧ u.sum = v ∧\n    (∀ x ∈ u, GaiserZavhorodkoArityThree.InColour n colour true x) ∧\n    GaiserZavhorodkoArityThree.InColour n colour true v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L_k$ and $U_3$ be the additive and unit-fraction equations\n$$\n\\sum_{i=1}^{k}x_i=y,\\qquad \\frac{1}{u_1}+\\frac{1}{u_2}+\\frac{1}{u_3}=\\frac{1}{v}.\n$$",
+      "id": "reciprocal-solution",
+      "lean_fragment": "def GaiserZavhorodkoArityThree.HasBlue (n : ℕ) (colour : ℕ → Bool) : Prop :=\n  ∃ (u : List ℕ) (v : ℕ), u.length = 3 ∧\n    (u.map fun x : ℕ => (1 : ℚ) / x).sum = (1 : ℚ) / v ∧\n    (∀ x ∈ u, GaiserZavhorodkoArityThree.InColour n colour false x) ∧\n    GaiserZavhorodkoArityThree.InColour n colour false v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A coloring assigns red or blue to each integer of $\\{1,\\ldots,N\\}$. In each solution all inputs and the output lie in this interval and have the prescribed color. Entries may repeat.",
+      "id": "interval-color-and-repetitions",
+      "lean_fragment": "def GaiserZavhorodkoArityThree.InColour\n    (n : ℕ) (colour : ℕ → Bool) (b : Bool) (x : ℕ) : Prop :=\n  0 < x ∧ x ≤ n ∧ colour x = b\n\n/-- An additive solution with exactly k red input entries and a red output. -/\ndef GaiserZavhorodkoArityThree.HasRed (k n : ℕ) (colour : ℕ → Bool) : Prop :=\n  ∃ (u : List ℕ) (v : ℕ), u.length = k ∧ u.sum = v ∧\n    (∀ x ∈ u, GaiserZavhorodkoArityThree.InColour n colour true x) ∧\n    GaiserZavhorodkoArityThree.InColour n colour true v\n\n/-- A unit-fraction solution with exactly three blue input entries and a blue output. -/\ndef GaiserZavhorodkoArityThree.HasBlue (n : ℕ) (colour : ℕ → Bool) : Prop :=\n  ∃ (u : List ℕ) (v : ℕ), u.length = 3 ∧\n    (u.map fun x : ℕ => (1 : ℚ) / x).sum = (1 : ℚ) / v ∧\n    (∀ x ∈ u, GaiserZavhorodkoArityThree.InColour n colour false x) ∧\n    GaiserZavhorodkoArityThree.InColour n colour false v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The off-diagonal Rado number $f(L_k,U_3)$ is the least positive integer $N$ such that every red–blue coloring of $\\{1,\\ldots,N\\}$ contains an all-red solution to $L_k$ or an all-blue solution to $U_3$.",
+      "id": "universal-forcing",
+      "lean_fragment": "def GaiserZavhorodkoArityThree.Forces (k n : ℕ) : Prop :=\n  ∀ colour : ℕ → Bool,\n    GaiserZavhorodkoArityThree.HasRed k n colour ∨\n    GaiserZavhorodkoArityThree.HasBlue n colour",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Open Problem 5.2 asks whether, for every $k>\\ell\\ge 3$, the value $f(L_k,U_\\ell)$ is of the form $k\\ell(\\ell-h+1)$ for some integer $1\\le h\\le\\ell$. Here $U_\\ell$ has $\\ell$ reciprocal summands. For $\\ell=3$, the three allowed values are $9k$, $6k$, and $3k$, corresponding to $h=1,2,3$, respectively.\n\nProve that for every integer $k\\ge 4$,\n$$\nf(L_k,U_3)=9k.\n$$\nThus every coloring at $N=9k$ must contain one of the prescribed solutions, and for each positive $N<9k$ there must be a coloring that avoids both.",
+      "id": "three-summand-equality-and-forcing",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 4 ≤ k →\n    GaiserZavhorodkoArityThree.Forces k (9 * k) ∧\n      ∀ n < 9 * k, ¬ GaiserZavhorodkoArityThree.Forces k n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus every coloring at $N=9k$ must contain one of the prescribed solutions, and for each positive $N<9k$ there must be a coloring that avoids both.",
+      "id": "least-endpoint",
+      "lean_fragment": "  ∀ k : ℕ, 4 ≤ k →\n    GaiserZavhorodkoArityThree.Forces k (9 * k) ∧\n      ∀ n < 9 * k, ¬ GaiserZavhorodkoArityThree.Forces k n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad2e68e3120f5448df4aa115751578a8e803d2ca",
+  "reading": {
+    "en": {
+      "contribution": "Fixes the reciprocal arity at three and selects h = 1 uniformly for every k ≥ 4. The target includes forcing at 9k and failure of forcing at every smaller endpoint.",
+      "credit": "Collier Gaiser and Mykyta Zavhorodko posed the general Open Problem 5.2. Their Table 1 gives the cases k = 4 and 5, and their Theorem 3.3 gives the sufficiently large k cases. TrureTuring supplies the uniform result in GaiserZavhorodko.exactEndpointThree at d3d64fcabef9ec7557ee5adaadd879db909158e6.",
+      "motivation": "Determine the first endpoint at which every red–blue coloring contains the specified red additive or blue reciprocal solution for three reciprocal summands.",
+      "statement": "Let $L_k$ and $U_3$ be the additive and unit-fraction equations\n$$\n\\sum_{i=1}^{k}x_i=y,\\qquad \\frac{1}{u_1}+\\frac{1}{u_2}+\\frac{1}{u_3}=\\frac{1}{v}.\n$$\nThe off-diagonal Rado number $f(L_k,U_3)$ is the least positive integer $N$ such that every red–blue coloring of $\\{1,\\ldots,N\\}$ contains an all-red solution to $L_k$ or an all-blue solution to $U_3$.\n\nOpen Problem 5.2 asks whether, for every $k>\\ell\\ge 3$, the value $f(L_k,U_\\ell)$ is of the form $k\\ell(\\ell-h+1)$ for some integer $1\\le h\\le\\ell$. Here $U_\\ell$ has $\\ell$ reciprocal summands. For $\\ell=3$, the three allowed values are $9k$, $6k$, and $3k$, corresponding to $h=1,2,3$, respectively.\n\nProve that for every integer $k\\ge 4$,\n$$\nf(L_k,U_3)=9k.\n$$\nThus every coloring at $N=9k$ must contain one of the prescribed solutions, and for each positive $N<9k$ there must be a coloring that avoids both.",
+      "title": "The off-diagonal Rado number f(Lₖ, U₃) for every k ≥ 4 (Gaiser–Zavhorodko, Open Problem 5.2)"
+    },
+    "zh": {
+      "contribution": "对每个 k ≥ 4 确定开放问题 5.2 在 ℓ = 3 时取 h = 1。冻结目标同时要求端点 9k 迫使所需解，并要求每个更小端点均不具有迫使性。",
+      "credit": "Collier Gaiser 与 Mykyta Zavhorodko 提出一般开放问题 5.2。他们的表 1 给出 k = 4、5，定理 3.3 给出 k 充分大的情形。TrureTuring 在固定提交 d3d64fcabef9ec7557ee5adaadd879db909158e6 的 GaiserZavhorodko.exactEndpointThree 给出完整三项范围。",
+      "motivation": "固定三个倒数加项，确定红蓝染色必有指定全红加法解或全蓝单位分数解的最小正端点。",
+      "statement": "设 $L_k$ 和 $U_3$ 分别为以下加法方程和单位分数方程。\n$$\n\\sum_{i=1}^{k}x_i=y,\\qquad \\frac{1}{u_1}+\\frac{1}{u_2}+\\frac{1}{u_3}=\\frac{1}{v}.\n$$\n非对角拉多数 $f(L_k,U_3)$ 是使下述性质成立的最小正整数 $N$。对 $\\{1,\\ldots,N\\}$ 的任意红蓝染色，都有 $L_k$ 的全红解或 $U_3$ 的全蓝解。\n\n开放问题 5.2 询问，对任意 $k>\\ell\\ge 3$，是否存在整数 $1\\le h\\le\\ell$，使 $f(L_k,U_\\ell)=k\\ell(\\ell-h+1)$。这里 $U_\\ell$ 有 $\\ell$ 个倒数加项。取 $\\ell=3$ 时，$h=1,2,3$ 分别对应三个允许值 $9k$、$6k$ 和 $3k$。\n\n证明对每个整数 $k\\ge 4$，都有\n$$\nf(L_k,U_3)=9k.\n$$\n也就是说，在端点 $N=9k$ 的区间上，每种染色都必有上述两类解中的至少一种。对每个正整数 $N<9k$，都存在同时避开这两类解的染色。",
+      "title": "所有 k ≥ 4 时的非对角拉多数 f(Lₖ, U₃)（Gaiser–Zavhorodko，开放问题 5.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-032639-81C5-GaiserZavhorodkoRadoThreeSummands",
+  "review_scope": {
+    "boundary_cases": "The positive interval includes its endpoint. The guard starts at k = 4. At n = 0, positivity and the upper endpoint rule out every solution output, giving automatic failure of forcing.",
+    "correspondence": {
+      "conclusion": "Every coloring at 9k contains a prescribed solution. For each smaller positive endpoint there is a coloring avoiding both types of solutions.",
+      "correspondence": "The frozen target states forcing at 9 * k and failure of forcing below 9 * k. Expansion of the four local predicates also gives the fixed upstream theorem type after introduction of k and its guard.",
+      "definitions": "Section 1 defines the red additive equation and the blue unit-fraction equation. Ordered Lean lists keep exactly k and three summands respectively and retain repetitions.",
+      "hypotheses": "The parameter k is an integer at least four. Every input and output is a positive integer in the colored interval and has the color prescribed for its equation.",
+      "reviewer": "site-review-lrEcw8TACsE_xVHbcxmaJIqMfkfPYzkpfAR8zdxAaJw",
+      "scope": "The reviewed statement determines the exact value for three reciprocal summands and every k ≥ 4. The general allowed-value question is recorded at its own Lean4Human coordinate.",
+      "source_statement": "Open Problem 5.2 on printed page 16 asks for an allowed value for each k > ℓ ≥ 3. This manuscript specifies its ℓ = 3 branch and selects 9k, the value with h = 1."
+    },
+    "dependencies": "The target uses natural and rational arithmetic, list lengths and sums, Boolean colorings and the four local definitions. The proof candidate invokes the fixed public TrureTuring declaration after unfolding the corresponding definitions.",
+    "domains": "Natural lists represent tuples of positive integers through InColour. The reciprocal equality is rational. Total Boolean colorings represent all colorings of the finite interval by restriction and extension.",
+    "nonvacuity": "The admissible k range starts at four, and both the interval at 9k and the class of its colorings are nonempty. Constant-color examples realize each prescribed solution predicate at 9k.",
+    "preparer": "site-publication-ad2e68e3120f5448df4aa115751578a8e803d2ca",
+    "reviewer": "site-review-lrEcw8TACsE_xVHbcxmaJIqMfkfPYzkpfAR8zdxAaJw",
+    "source_sha256": "6841cfbdc613f072db1f88b2a461ac082db3015d05618a56cf1f36bb84701547",
+    "target_digest": "a1fe8d70ee7f7465819f553129d3b717c0ba79807d131c2d794ec6caf586d2a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collier Gaiser",
+      "Mykyta Zavhorodko"
+    ],
+    "locator": "arXiv:2612.02949v1. Section 5, Open Problem 5.2, printed p. 16. This entry fixes ℓ = 3 and asserts the value corresponding to h = 1 for every k ≥ 4.",
+    "path": "README.md",
+    "prior_credit": "Gaiser and Zavhorodko posed the general question in Open Problem 5.2. Their Table 1 gives $f(L_4,U_3)=36$ and $f(L_5,U_3)=45$. Their Theorem 3.3 gives $f(L_k,U_3)=9k$ for sufficiently large $k$. TrureTuring proves the full range $k\\ge 4$, including the intermediate cases, by establishing both forcing and minimality at the cited fixed declaration.",
+    "revision": "ad2e68e3120f5448df4aa115751578a8e803d2ca",
+    "sha256": "6841cfbdc613f072db1f88b2a461ac082db3015d05618a56cf1f36bb84701547"
+  },
+  "source_digest": "6841cfbdc613f072db1f88b2a461ac082db3015d05618a56cf1f36bb84701547",
+  "sources": {
+    "README.md": {
+      "sha256": "6841cfbdc613f072db1f88b2a461ac082db3015d05618a56cf1f36bb84701547"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Membership in the positive interval with the given color. -/\ndef GaiserZavhorodkoArityThree.InColour\n    (n : ℕ) (colour : ℕ → Bool) (b : Bool) (x : ℕ) : Prop :=\n  0 < x ∧ x ≤ n ∧ colour x = b\n\n/-- An additive solution with exactly k red input entries and a red output. -/\ndef GaiserZavhorodkoArityThree.HasRed (k n : ℕ) (colour : ℕ → Bool) : Prop :=\n  ∃ (u : List ℕ) (v : ℕ), u.length = k ∧ u.sum = v ∧\n    (∀ x ∈ u, GaiserZavhorodkoArityThree.InColour n colour true x) ∧\n    GaiserZavhorodkoArityThree.InColour n colour true v\n\n/-- A unit-fraction solution with exactly three blue input entries and a blue output. -/\ndef GaiserZavhorodkoArityThree.HasBlue (n : ℕ) (colour : ℕ → Bool) : Prop :=\n  ∃ (u : List ℕ) (v : ℕ), u.length = 3 ∧\n    (u.map fun x : ℕ => (1 : ℚ) / x).sum = (1 : ℚ) / v ∧\n    (∀ x ∈ u, GaiserZavhorodkoArityThree.InColour n colour false x) ∧\n    GaiserZavhorodkoArityThree.InColour n colour false v\n\n/-- Every coloring of the interval forces one of the two prescribed solutions. -/\ndef GaiserZavhorodkoArityThree.Forces (k n : ℕ) : Prop :=\n  ∀ colour : ℕ → Bool,\n    GaiserZavhorodkoArityThree.HasRed k n colour ∨\n    GaiserZavhorodkoArityThree.HasBlue n colour\n\n/-- The least forcing endpoint for k additive and three reciprocal summands is 9k. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 4 ≤ k →\n    GaiserZavhorodkoArityThree.Forces k (9 * k) ∧\n      ∀ n < 9 * k, ¬ GaiserZavhorodkoArityThree.Forces k n\n",
+    "state": "preparing",
+    "target_digest": "a1fe8d70ee7f7465819f553129d3b717c0ba79807d131c2d794ec6caf586d2a2"
+  },
+  "target_id": "proposition"
+}

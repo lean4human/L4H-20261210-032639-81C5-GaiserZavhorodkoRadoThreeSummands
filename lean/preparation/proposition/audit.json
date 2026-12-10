@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "List positions may carry the same integer. The guard k ≥ 4 prevents the empty input list in this branch.",
+      "clause": "additive-solution",
+      "conclusion": "The equality u.sum = v identifies the right-hand variable y with the sum of the k red addends.",
+      "definitions": "A list of length k is an ordered tuple of k addends and its natural-number sum is the left-hand side of Lₖ.",
+      "dependencies": "The predicate uses the in-interval color test and the ordinary length and sum of a list of naturals.",
+      "hypotheses": "Each list entry and the output satisfy positive interval membership with Boolean color true, the red label.",
+      "nonvacuity": "In the all-red coloring at 9k, the list of k ones and the output k meet this predicate for every allowed k.",
+      "quantifiers": "For a fixed k, endpoint and coloring, the red disjunct existentially chooses k input entries and one output.",
+      "scope_and_credit": "Section 1, printed page 1, defines Lₖ with k inputs. The specialization retains the original additive equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positivity excludes division by zero on either side. Repeated denominators contribute separately at each position.",
+      "clause": "reciprocal-solution",
+      "conclusion": "Equality of the rational sum with (1 : ℚ) / v identifies exactly the displayed unit-fraction solution.",
+      "definitions": "Mapping each natural input x to (1 : ℚ) / x and summing its three values gives the left-hand side of U₃.",
+      "dependencies": "The reciprocal expression uses rational arithmetic on positive integers and the common interval and color predicate.",
+      "hypotheses": "Every denominator, including v on the right, is positive, at most the endpoint, and blue by Boolean color false.",
+      "nonvacuity": "In the all-blue coloring at 9k, the denominators 3, 3, 3 and output 1 give a valid blue solution.",
+      "quantifiers": "For a fixed endpoint and coloring, the blue disjunct existentially chooses three inputs and one right-hand denominator.",
+      "scope_and_credit": "Section 1 defines Uℓ for general reciprocal arity. Setting ℓ = 3 gives the displayed equation with three inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test admits x = n when n is positive and excludes x = 0. A list keeps all repeated input positions.",
+      "clause": "interval-color-and-repetitions",
+      "conclusion": "These checks place both sides of each equation in the prescribed color class of the same finite interval.",
+      "definitions": "InColour n colour b x is the conjunction of strict positivity, the inclusive upper endpoint, and colour x = b.",
+      "dependencies": "The data consist of natural numbers, an interval membership test, a list and a Boolean-valued coloring.",
+      "hypotheses": "The red predicate uses true throughout its tuple and the blue predicate uses false throughout its tuple.",
+      "nonvacuity": "For every positive n there are interval points and colorings, including the colorings using only one of the two labels.",
+      "quantifiers": "For each chosen solution tuple, the membership and color requirements hold for every list entry and for the output.",
+      "scope_and_credit": "The abstract and Section 1 specify positive integers, the color convention and the allowance for repeated entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The color quantifier includes constant colorings and allows both disjuncts to hold for the same coloring.",
+      "clause": "universal-forcing",
+      "conclusion": "For each coloring, the inclusive disjunction is a red Lₖ solution or a blue U₃ solution in that interval.",
+      "definitions": "A coloring of the finite interval extends to ℕ → Bool by any choice off the interval, and a total coloring restricts to it.",
+      "dependencies": "Forces combines the two solution predicates, which enforce all membership and equation conditions on their witnesses.",
+      "hypotheses": "All solution witnesses lie in the interval, so their existence is invariant under changes outside the interval.",
+      "nonvacuity": "Every coloring of the finite interval has an extension, including the extension of the unique empty-interval coloring.",
+      "quantifiers": "For each k and n, Forces ranges over all colorings before asking for a red witness or a blue witness.",
+      "scope_and_credit": "Section 1, printed page 2, defines the off-diagonal red and blue forcing property with the same assignment of equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target starts at k = 4. Table 1 gives 36 there and 33 at k = 3, which is outside the specialized guard.",
+      "clause": "three-summand-equality-and-forcing",
+      "conclusion": "The first conjunct requires forcing at 9k and the second establishes leastness, yielding the particular value for h = 1.",
+      "definitions": "At ℓ = 3 the general expression becomes 3k(4 − h), giving 9k, 6k and 3k for h = 1, 2 and 3 respectively.",
+      "dependencies": "The endpoint obligation uses the locally defined Forces predicate and the natural-number product 9 * k.",
+      "hypotheses": "The only parameter guard of this specialization is 4 ≤ k. At this guard the endpoint 9k is a positive integer.",
+      "nonvacuity": "The quantified range contains k = 4 and k = 5, so it includes the two relevant Table 1 entries.",
+      "quantifiers": "The target quantifies over every natural k subject to 4 ≤ k, the integer range obtained by fixing ℓ = 3 in k > ℓ ≥ 3.",
+      "scope_and_credit": "Gaiser and Zavhorodko posed the general question. Their Table 1 and Theorem 3.3 cover the recorded small cases and the tail. TrureTuring provides the uniform arity-three result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, the required inequality 0 < v ≤ 0 makes either output impossible, so the extra natural endpoint fails to force.",
+      "clause": "least-endpoint",
+      "conclusion": "Failure of forcing at every smaller endpoint, together with forcing at 9k, specifies the least positive forcing endpoint.",
+      "definitions": "Forces requires a solution for every coloring. Its negation is classically the existence of a coloring avoiding both solutions.",
+      "dependencies": "Leastness uses the endpoint order and the negation of Forces. The classical quantifier equivalence translates avoidance.",
+      "hypotheses": "The smaller endpoints are constrained by n < 9 * k. The manuscript explicitly describes the positive endpoints in that range.",
+      "nonvacuity": "At k ≥ 4 the range of smaller positive endpoints contains 1, and each such interval admits a two-color assignment.",
+      "quantifiers": "For every admissible k and every natural n strictly below 9k, the target requires failure of universal forcing.",
+      "scope_and_credit": "The least positive endpoint is defined in Section 1. The frozen target and the fixed TrureTuring theorem both include n = 0.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3afae72a9c9a2c8926905f754c038c229ce57a12394626d1adb69fc45f827a4",
+  "repository": "lean4human/L4H-20261210-032639-81C5-GaiserZavhorodkoRadoThreeSummands",
+  "reviewer_operation": "site-review-lrEcw8TACsE_xVHbcxmaJIqMfkfPYzkpfAR8zdxAaJw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All six clauses are literal anchors in the frozen README and Target.lean. They cover both equations, the exact arities and repeated entries, all input and output interval and color conditions, the order of the coloring and solution quantifiers, the fixed arity and k guard, and both forcing and minimality. The paper on printed pages 1–2 defines the quantities and on page 16 supplies the general question. Table 1 and Theorem 3.3 account for the earlier partial results. The n = 0 extension is automatic in Lean because both predicates require a positive output. The general question and the announced uniform arity-three result have their respective attributions.",
+  "source_digest": "6841cfbdc613f072db1f88b2a461ac082db3015d05618a56cf1f36bb84701547",
+  "target_id": "proposition"
+}
