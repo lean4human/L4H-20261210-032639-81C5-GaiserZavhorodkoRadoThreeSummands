@@ -24,6 +24,30 @@
           "value": "该公式给出三个倒数加项时对每个 $k\\ge 4$ 都成立的精确阈值。它将表 1 的两个适用特例与定理 3.3 的充分大 $k$ 情形扩展到中间的全部 $k$，从而以 $h=1$ 解答开放问题 5.2 的这一参数范围。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive interval includes its endpoint. The guard starts at k = 4. At n = 0, positivity and the upper endpoint rule out every solution output, giving automatic failure of forcing.",
+        "correspondence": {
+          "conclusion": "Every coloring at 9k contains a prescribed solution. For each smaller positive endpoint there is a coloring avoiding both types of solutions.",
+          "correspondence": "The frozen target states forcing at 9 * k and failure of forcing below 9 * k. Expansion of the four local predicates also gives the fixed upstream theorem type after introduction of k and its guard.",
+          "definitions": "Section 1 defines the red additive equation and the blue unit-fraction equation. Ordered Lean lists keep exactly k and three summands respectively and retain repetitions.",
+          "hypotheses": "The parameter k is an integer at least four. Every input and output is a positive integer in the colored interval and has the color prescribed for its equation.",
+          "reviewer": "site-review-lrEcw8TACsE_xVHbcxmaJIqMfkfPYzkpfAR8zdxAaJw",
+          "scope": "The reviewed statement determines the exact value for three reciprocal summands and every k ≥ 4. The general allowed-value question is recorded at its own Lean4Human coordinate.",
+          "source_statement": "Open Problem 5.2 on printed page 16 asks for an allowed value for each k > ℓ ≥ 3. This manuscript specifies its ℓ = 3 branch and selects 9k, the value with h = 1."
+        },
+        "dependencies": "The target uses natural and rational arithmetic, list lengths and sums, Boolean colorings and the four local definitions. The proof candidate invokes the fixed public TrureTuring declaration after unfolding the corresponding definitions.",
+        "domains": "Natural lists represent tuples of positive integers through InColour. The reciprocal equality is rational. Total Boolean colorings represent all colorings of the finite interval by restriction and extension.",
+        "evidence": {
+          "audit_sha256": "f7da8bdf2d5f1637533bd7b3590fe7d1d6fdeb133660e418d374d03f01860411",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3afae72a9c9a2c8926905f754c038c229ce57a12394626d1adb69fc45f827a4"
+        },
+        "nonvacuity": "The admissible k range starts at four, and both the interval at 9k and the class of its colorings are nonempty. Constant-color examples realize each prescribed solution predicate at 9k.",
+        "preparer": "site-publication-ad2e68e3120f5448df4aa115751578a8e803d2ca",
+        "reviewer": "site-review-lrEcw8TACsE_xVHbcxmaJIqMfkfPYzkpfAR8zdxAaJw",
+        "source_sha256": "6841cfbdc613f072db1f88b2a461ac082db3015d05618a56cf1f36bb84701547",
+        "target_digest": "a1fe8d70ee7f7465819f553129d3b717c0ba79807d131c2d794ec6caf586d2a2"
+      },
       "source": {
         "authors": [
           "Collier Gaiser",
@@ -35,7 +59,7 @@
         "revision": "ad2e68e3120f5448df4aa115751578a8e803d2ca",
         "sha256": "6841cfbdc613f072db1f88b2a461ac082db3015d05618a56cf1f36bb84701547"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a1fe8d70ee7f7465819f553129d3b717c0ba79807d131c2d794ec6caf586d2a2"
     }
   }
