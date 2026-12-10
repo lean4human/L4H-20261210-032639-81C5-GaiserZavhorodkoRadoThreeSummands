@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-032639-81C5-GaiserZavhorodkoRadoThreeSummands",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $L_k$ and $U_3$ be the additive and unit-fraction equations\n$$\n\\sum_{i=1}^{k}x_i=y,\\qquad \\frac{1}{u_1}+\\frac{1}{u_2}+\\frac{1}{u_3}=\\frac{1}{v}.\n$$\nThe off-diagonal Rado number $f(L_k,U_3)$ is the least positive integer $N$ such that every red–blue coloring of $\\{1,\\ldots,N\\}$ contains an all-red solution to $L_k$ or an all-blue solution to $U_3$.\n\nOpen Problem 5.2 asks whether, for every $k>\\ell\\ge 3$, the value $f(L_k,U_\\ell)$ is of the form $k\\ell(\\ell-h+1)$ for some integer $1\\le h\\le\\ell$. Here $U_\\ell$ has $\\ell$ reciprocal summands. For $\\ell=3$, the three allowed values are $9k$, $6k$, and $3k$, corresponding to $h=1,2,3$, respectively.\n\nProve that for every integer $k\\ge 4$,\n$$\nf(L_k,U_3)=9k.\n$$\nThus every coloring at $N=9k$ must contain one of the prescribed solutions, and for each positive $N<9k$ there must be a coloring that avoids both.",
+          "title": "The off-diagonal Rado number f(Lₖ, U₃) for every k ≥ 4 (Gaiser–Zavhorodko, Open Problem 5.2)",
+          "value": "The formula determines the exact threshold for three reciprocal summands at every $k\\ge 4$. It extends the two entries in Table 1 and the eventual formula in Theorem 3.3 to all intervening values of $k$, and settles this range of Open Problem 5.2 with $h=1$."
+        },
+        "zh": {
+          "statement": "设 $L_k$ 和 $U_3$ 分别为以下加法方程和单位分数方程。\n$$\n\\sum_{i=1}^{k}x_i=y,\\qquad \\frac{1}{u_1}+\\frac{1}{u_2}+\\frac{1}{u_3}=\\frac{1}{v}.\n$$\n非对角拉多数 $f(L_k,U_3)$ 是使下述性质成立的最小正整数 $N$。对 $\\{1,\\ldots,N\\}$ 的任意红蓝染色，都有 $L_k$ 的全红解或 $U_3$ 的全蓝解。\n\n开放问题 5.2 询问，对任意 $k>\\ell\\ge 3$，是否存在整数 $1\\le h\\le\\ell$，使 $f(L_k,U_\\ell)=k\\ell(\\ell-h+1)$。这里 $U_\\ell$ 有 $\\ell$ 个倒数加项。取 $\\ell=3$ 时，$h=1,2,3$ 分别对应三个允许值 $9k$、$6k$ 和 $3k$。\n\n证明对每个整数 $k\\ge 4$，都有\n$$\nf(L_k,U_3)=9k.\n$$\n也就是说，在端点 $N=9k$ 的区间上，每种染色都必有上述两类解中的至少一种。对每个正整数 $N<9k$，都存在同时避开这两类解的染色。",
+          "title": "所有 k ≥ 4 时的非对角拉多数 f(Lₖ, U₃)（Gaiser–Zavhorodko，开放问题 5.2）",
+          "value": "该公式给出三个倒数加项时对每个 $k\\ge 4$ 都成立的精确阈值。它将表 1 的两个适用特例与定理 3.3 的充分大 $k$ 情形扩展到中间的全部 $k$，从而以 $h=1$ 解答开放问题 5.2 的这一参数范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collier Gaiser",
+          "Mykyta Zavhorodko"
+        ],
+        "locator": "arXiv:2612.02949v1. Section 5, Open Problem 5.2, printed p. 16. This entry fixes ℓ = 3 and asserts the value corresponding to h = 1 for every k ≥ 4.",
+        "path": "README.md",
+        "prior_credit": "Gaiser and Zavhorodko posed the general question in Open Problem 5.2. Their Table 1 gives $f(L_4,U_3)=36$ and $f(L_5,U_3)=45$. Their Theorem 3.3 gives $f(L_k,U_3)=9k$ for sufficiently large $k$. TrureTuring proves the full range $k\\ge 4$, including the intermediate cases, by establishing both forcing and minimality at the cited fixed declaration.",
+        "revision": "ad2e68e3120f5448df4aa115751578a8e803d2ca",
+        "sha256": "6841cfbdc613f072db1f88b2a461ac082db3015d05618a56cf1f36bb84701547"
+      },
+      "state": "preparing",
+      "target_digest": "a1fe8d70ee7f7465819f553129d3b717c0ba79807d131c2d794ec6caf586d2a2"
+    }
+  }
 }
